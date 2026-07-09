@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.ag-grid-centered-header .ag-header-cell-label {
+  justify-content: center;
+}
