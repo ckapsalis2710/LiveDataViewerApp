@@ -1,6 +1,18 @@
-# LiveDataViewer - Real-Time Data Stream Monitor
+# LiveDataViewerApp
 
-A real-time data visualization application that demonstrates handling of high-frequency WebSocket streams (200 messages/second) with React and Node.js.
+A real-time data stream monitoring dashboard built with React and Node.js. This project demonstrates how to handle a high-frequency WebSocket stream (200 messages/second) efficiently using batching and optimized React rendering.
+
+## 🚀 Why This Project
+
+This application was created to solve a common challenge in modern web development: **processing and displaying high-frequency real-time data without freezing the UI or causing performance issues**. It simulates a financial data feed or live sensor stream, updating a table 10 times per second while maintaining smooth scrolling and user interaction.
+
+## 🛠️ Key Features
+
+- **High-Frequency Data Stream:** WebSocket server sends 200 messages per second (5ms interval) to simulate real-world load.
+- **Efficient Batching:** Uses a buffering mechanism to group incoming messages, reducing React state updates from 200/sec to just 10/sec.
+- **Optimized Rendering:** Leverages `useRef`, `useCallback`, `useMemo`, and AG Grid's virtual scrolling to prevent unnecessary re-renders and ensure a smooth UI.
+- **Interactive Table:** AG Grid table with sorting, resizable columns, and virtual scrolling for handling large datasets.
+- **Connection Management:** Manual connect/disconnect controls and automatic reconnection for unexpected disconnections.
 
 ## Prerequisites
 
@@ -78,7 +90,7 @@ Then access the application at: http://localhost:5173
 ## Project Structure
 
 ```
-LiveDataViewer/
+LiveDataViewerApp/
 ├── server/
 │   ├── server.js
 │   └── package.json
@@ -102,3 +114,10 @@ LiveDataViewer/
 - **Table:** AG Grid with themeQuartz theming
 - **Styling:** Tailwind CSS
 - **State Management:** React hooks (`useState`, `useEffect`, `useRef`, `useCallback`, `useMemo`)
+
+## 🔮 Next Steps / Improvements
+
+- **Add TypeScript:** To improve type safety and code maintainability.
+- **Performance Optimization:** Further fine-tune the table scrolling performance during rapid updates by using `immutableData` in AG Grid.
+- **Enhanced Data Visualization:** Add charts or graphs to complement the table view.
+- **Persistent Storage:** Save the received data to a database for historical analysis.

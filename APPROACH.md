@@ -1,4 +1,4 @@
-# Technical Approach – LiveDataViewer
+# Technical Approach – LiveDataViewerApp
 
 ## Overview
 
