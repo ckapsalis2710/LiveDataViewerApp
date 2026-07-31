@@ -6,6 +6,7 @@ const path = require('path');
 
 const app = express();
 const server = http.createServer(app);
+const PORT = process.env.PORT || 8888;
 const wss = new WebSocket.Server({ server, path: '/socket' });
 
 let globalId = 0;
@@ -49,7 +50,6 @@ app.use((req, res, next) => {
   res.sendFile(path.join(__dirname, '../client/dist', 'index.html'));
 });
 
-const PORT = 8888;
 server.listen(PORT, () => {
   console.log(`Server: http://localhost:${PORT}`);
   console.log(`WebSocket: ws://localhost:${PORT}/socket`);

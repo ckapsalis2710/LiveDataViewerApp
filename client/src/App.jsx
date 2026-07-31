@@ -3,7 +3,10 @@ import { useWebSocket } from './hooks/useWebSocket';
 import { useDataBuffer } from './hooks/useDataBuffer';
 import { DataTable } from './components/DataTable';
 
-const WS_URL = 'ws://localhost:8888/socket';
+// WebSocket URL adapts to environment (production vs development)
+const WS_URL = window.location.hostname === 'localhost'
+? 'ws://localhost:8888/socket'            // Development (local)
+: `wss://${window.location.host}/socket`;  // Production (Render)
 
 function App() {
   const [hasEntered, setHasEntered] = useState(false);
