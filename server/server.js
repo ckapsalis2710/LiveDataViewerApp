@@ -6,7 +6,6 @@ const path = require('path');
 
 const app = express();
 const server = http.createServer(app);
-const PORT = process.env.PORT || 8888;
 const wss = new WebSocket.Server({ server, path: '/socket' });
 
 let globalId = 0;
@@ -50,8 +49,13 @@ app.use((req, res, next) => {
   res.sendFile(path.join(__dirname, '../client/dist', 'index.html'));
 });
 
-server.listen(PORT, () => {
-  console.log(`Server: http://localhost:${PORT}`);
-  console.log(`WebSocket: ws://localhost:${PORT}/socket`);
-  console.log(`Data every 5ms (200 msg/sec)`);
+const PORT = process.env.PORT || 8888;
+// Listen on all network interfaces ('0.0.0.0')
+server.listen(PORT, '0.0.0.0', () => {
+  // RENDER_EXTERNAL_HOSTNAME is set by Render for production deployments
+  const host = process.env.RENDER_EXTERNAL_HOSTNAME || 'localhost';
+  console.log(`Server running on port ${PORT}`);
+  console.log(`App URL: https://${host}`);
+  console.log(`WebSocket endpoint: wss://${host}/socket`);
+  console.log(`Data generation: 5ms interval (200 messages/sec)`);
 });
